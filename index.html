@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChefVirtual - Premium</title>
+    <style>
+        :root {
+            --background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+            --card-bg: #ffffff;
+            --text-primary: #ff6b35;
+            --nav-bg: rgba(255, 255, 255, 0.95);
+            --nav-text: #0f172a;
+            --accent-box: #f8fafc;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+        }
+        .dark-mode {
+            --background: linear-gradient(135deg, #0f172a, #020617);
+            --card-bg: #1e293b;
+            --text-primary: #ff8c42;
+            --nav-bg: rgba(15, 23, 42, 0.95);
+            --nav-text: #f8fafc;
+            --accent-box: #0f172a;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: system-ui, -apple-system, sans-serif; background: var(--background); background-attachment: fixed; padding-top: 80px; min-height: 100vh; display: flex; flex-direction: column; transition: background 0.4s, color 0.4s; color: var(--nav-text); }
+        .navbar { position: fixed; top: 0; left: 0; width: 100%; height: 70px; background: var(--nav-bg); display: flex; justify-content: space-between; align-items: center; padding: 0 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); z-index: 1000; backdrop-filter: blur(8px); }
+        .navbar a { font-weight: 800; color: var(--text-primary); text-decoration: none; font-size: 1.4rem; }
+        header { text-align: center; padding: 40px 20px; }
+        header h1 { font-size: 2.5rem; font-weight: 800; margin-bottom: 12px; }
+        header p { font-size: 1.1rem; opacity: 0.7; }
+        .container { max-width: 1200px; margin: 0 auto; width: 100%; }
+        .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; padding: 20px; }
+        .card { background: var(--card-bg); border-radius: 24px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; width: 100%; max-width: 360px; transition: 0.3s; border: 1px solid rgba(0,0,0,0.03); margin: 0 auto; }
+        .card:hover { transform: translateY(-6px); }
+        .card img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+        .info { padding: 24px; display: flex; flex-direction: column; flex-grow: 1; gap: 16px; }
+        .info h2 { font-size: 1.35rem; font-weight: 700; }
+        .info p { font-size: 0.95rem; opacity: 0.7; line-height: 1.5; }
+        .card-interacao { display: flex; gap: 12px; align-items: center; }
+        .dados { background: var(--accent-box); color: var(--text-primary); padding: 10px; border-radius: 14px; text-align: center; flex-grow: 1; font-weight: 700; font-size: 0.85rem; }
+        .btn-ver-receita, .btn-voltar, button { display: block; text-align: center; background: var(--text-primary); color: white; text-decoration: none; padding: 12px; border-radius: 14px; font-weight: 700; border: none; cursor: pointer; font-size: 0.95rem; width: 100%; }
+        .btn-like { background: var(--accent-box); color: #ef4444; border: 1px solid rgba(0,0,0,0.02); padding: 10px 16px; border-radius: 14px; display: flex; align-items: center; gap: 6px; width: auto; }
+        .page-receita { padding: 40px 20px; display: none; }
+        .receita-wrapper { background: var(--card-bg); max-width: 700px; margin: 0 auto; padding: 32px; border-radius: 24px; display: flex; flex-direction: column; gap: 24px; box-shadow: var(--shadow); }
+        .receita-wrapper img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 16px; }
+        .receita-wrapper h2 { color: var(--text-primary); font-size: 1.8rem; }
+        .lista-itens { padding-left: 20px; line-height: 1.7; }
+        .btn-duvida { background: none; color: var(--text-primary); border: 2px solid var(--text-primary); text-align: left; padding: 14px; }
+        .resposta-duvida { background: var(--accent-box); padding: 14px; border-radius: 12px; border-left: 4px solid var(--text-primary); display: none; line-height: 1.6; }
+        .btn-tema { background: var(--nav-text); color: var(--card-bg); padding: 8px 16px; border-radius: 99px; font-size: 0.85rem; width: auto; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="#">ChefVirtual</a>
+        <button class="btn-tema" onclick="toggleDarkMode()">Alternar Tema</button>
+    </nav>
+
+    <header>
+        <h1>Livro de Receitas</h1>
+        <p>Pratos e sobremesas selecionados para sua cozinha</p>
+    </header>
+
+    <main class="container">
+        <section class="cards" id="vitrine-cards">
+            <!-- Card 1 -->
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80" alt="Bolo de Chocolate">
+                <div class="info">
+                    <h2>Bolo de Chocolate</h2>
+                    <p>Massa fofinha com calda artesanal de brigadeiro gourmet.</p>
+                    <div class="card-interacao">
+                        <div class="dados">⏱️ 40 min</div>
+                        <button class="btn-like" onclick="curtir(this)">❤️ <span class="likes">12</span></button>
+                    </div>
+                    <button class="btn-ver-receita" onclick="mostrarReceita('choco')">Ver Receita</button>
+                </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=600&q=80" alt="Torta de Limão">
+                <div class="info">
+                    <h2>Torta de Limão</h2>
+                    <p>O equilíbrio perfeito entre o cítrico e o merengue doce.</p>
+                    <div class="card-interacao">
+                        <div class="dados">⏱️ 30 min</div>
+                        <button class="btn-like" onclick="curtir(this)">❤️ <span class="likes">8</span></button>
+                    </div>
+                    <button class="btn-ver-receita" onclick="mostrarReceita('limao')">Ver Receita</button>
+                </div>
+            </article>
+
+            <!-- Card 3 -->
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1604382355076-af4b0eb60143?auto=format&fit=crop&w=600&q=80" alt="Pizza Marguerita">
+                <div class="info">
+                    <h2>Pizza Marguerita</h2>
+                    <p>Massa artesanal leve com manjericão fresco e mussarela.</p>
+                    <div class="card-interacao">
+                        <div class="dados">⏱️ 25 min</div>
+                        <button class="btn-like" onclick="curtir(this)">❤️ <span class="likes">31</span></button>
+                    </div>
+                    <button class="btn-ver-receita" onclick="mostrarReceita('pizza')">Ver Receita</button>
+                </div>
+            </article>
+
+            <!-- Card 4 -->
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80" alt="Hambúrguer Blend">
+                <div class="info">
+                    <h2>Hambúrguer Blend</h2>
+                    <p>Carne grelhada no ponto correto com cheddar derretido.</p>
+                    <div class="card-interacao">
+                        <div class="dados">⏱️ 20 min</div>
+                        <button class="btn-like" onclick="curtir(this)">❤️ <span class="likes">45</span></button>
+                    </div>
+                    <button class="btn-ver-receita" onclick="mostrarReceita('burger')">Ver Receita</button>
+                </div>
+            </article>
+
+            <!-- Card 5 -->
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80" alt="Salada Tropical">
+                <div class="info">
+                    <h2>Salada Tropical</h2>
+                    <p>Mix de folhas frescas acompanhado de cortes de manga.</p>
+                    <div class="card-interacao">
+                        <div class="dados">⏱️ 10 min</div>
+                        <button class="btn-like" onclick="curtir(this)">❤️ <span class="likes">19</span></button>
+                    </div>
+                    <button class="btn-ver-receita" onclick="mostrarReceita('salada')">Ver Receita</button>
+                </div>
+            </article>
+
+            <!-- Card 6 -->
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1569864358642-9d1684040f43?auto=format&fit=crop&w=600&q=80" alt="Macarons">
+                <div class="info">
+                    <h2>Macarons</h2>
+                    <p>Biscoitos franceses finos recheados com ganache cremosa.</p>
+                    <div class="card-interacao">
+                        <div class="dados">⏱️ 50 min</div>
+                        <button class="btn-like" onclick="curtir(this)">❤️ <span class="likes">27</span></button>
+                    </div>
+                    <button class="btn-ver-receita" onclick="mostrarReceita('macaron')">Ver Receita</button>
+                </div>
+            </article>
+
+            <!-- Card 7 -->
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1645112411341-6c4fd023714a?auto=format&fit=crop&w=600&q=80" alt="Fettuccine Alfredo">
+                <div class="info">
+                    <h2>Fettuccine Alfredo</h2>
+                    <p>Massa grano duro envolvida em creme de parmesão e manteiga.</p>
+                    <div class="card-interacao">
+                        <div class="dados">⏱️ 15 min</div>
+                        <button class="btn-like" onclick="curtir(this)">❤️ <span class="likes">38</span></button>
+                    </div>
+                    <button class="btn-ver-receita" onclick="mostrarReceita('massa')">Ver Receita</button>
+                </div>
+            </article>
+        </section>
+
+        <section id="aba-receita" class="page-receita">
+            <div class="receita-wrapper" id="conteudo-dinamico"></div>
+        </section>
+    </main>
+
+    <script>
+        const receitasDB = {
+            choco: { titulo: "Bolo de Chocolate Gourmet", imagem: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=80", ingredientes: ["3 Ovos", "2 xícaras de Açúcar", "1 xícara de Chocolate em pó", "2 xícaras de Farinha", "1 xícara de Óleo quente", "1 colher de Fermento"], preparo: "Misture os secos, adicione os líquidos mornos e mexa bem. Asse a 180°C por 35 minutos.", duvida: "Use chocolate 50% cacau ou superior para um sabor equilibrado." },
+            limao: { titulo: "Torta de Limão Tradicional", imagem: "https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=1000&q=80", ingredientes: ["1 pacote de Biscoito maisena", "100g de Manteiga", "2 latas de Leite condensado", "Suco de 4 Limões"], preparo: "Forre a forma com a massa de biscoito. Bata o leite condensado com o limão e despeje. Resfrie por 3 horas.", duvida: "Adicione raspas de limão apenas na hora de servir para não amargar." },
+            pizza: { titulo: "Pizza Marguerita", imagem: "https://images.unsplash.com/photo-1604382355076-af4b0eb60143?auto=format&fit=crop&w=1000&q=80", ingredientes: ["500g de Farinha", "300ml de Água", "5g de Fermento", "Mussarela", "Manjericão"], preparo: "Abra a massa fina, espalhe o molho, adicione o queijo e asse em forno bem alto.", duvida: "Deixar a massa descansar por 4 horas deixa o resultado mais leve." },
+            burger: { titulo: "Hambúrguer Blend Especial", imagem: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1000&q=80", ingredientes: ["180g de Carne", "2 fatias de Cheddar", "1 Pão Brioche", "Manteiga"], preparo: "Grelhe a carne por 3 minutos de cada lado. Derreta o queijo e monte no pão selado.", duvida: "Selar o pão impede que o suco da carne amoleça a base." },
+            salada: { titulo: "Salada Tropical Cítrica", imagem: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1000&q=80", ingredientes: ["Alface variada", "1 Manga em cubos", "Tomates-cereja", "Azeite e Limão"], preparo: "Misture as folhas, a manga e os tomates. Regue com azeite e limão antes de servir.", duvida: "Secar as folhas após lavar ajuda o molho a fixar melhor." },
+            macaron: { titulo: "Macarons Franceses", imagem: "https://images.unsplash.com/photo-1569864358642-9d1684040f43?auto=format&fit=crop&w=1000&q=80", ingredientes: ["100g de Farinha de amêndoas", "100g de Açúcar de confeiteiro", "2 Claras", "60g de Açúcar"], preparo: "Bata o merengue, incorpore os secos e monte os círculos. Asse a 140°C.", duvida: "A etapa de descanso na assadeira cria a clássica sainha do doce." },
+            massa: { titulo: "Fettuccine Alfredo Autêntico", imagem: "https://images.unsplash.com/photo-1645112411341-6c4fd023714a?auto=format&fit=crop&w=1000&q=80", ingredientes: ["200g de Fettuccine", "100g de Parmesão", "80g de Manteiga sem sal", "Água do cozimento"], preparo: "Misture a manteiga e o queijo na massa quente, adicionando a água do cozimento aos poucos até cremar.", duvida: "A receita original não leva creme de leite; o creme surge da emulsão." }
+        };
+
+        function toggleDarkMode() { document.body.classList.toggle('dark-mode'); }
+        function curtir(botao) { const spanLikes = botao.querySelector('.likes'); let totalLikes = parseInt(spanLikes.textContent); spanLikes.textContent = ++totalLikes; }
+        function mostrarReceita(id) {
+            const dados = receitasDB[id];
+            const container = document.getElementById('conteudo-dinamico');
+            const aba = document.getElementById('aba-receita');
+            container.innerHTML = `<img src="${dados.imagem}" alt="${dados.titulo}"><h2>${dados.titulo}</h2><h3>Ingredientes</h3><ul class="lista-itens">${dados.ingredientes.map(i => `<li>${i}</li>`).join('')}</ul><h3>Modo de Preparo</h3><p>${dados.preparo}</p><div class="duvida-container"><button class="btn-duvida" onclick="toggleDuvida(this)">💡 Dica do Chef</button><div class="resposta-duvida">${dados.duvida}</div></div><button class="btn-voltar" onclick="fecharReceita()">Fechar</button>`;
+            aba.style.display = 'block'; aba.scrollIntoView({ behavior: 'smooth' });
+        }
+        function fecharReceita() { document.getElementById('aba-receita').style.display = 'none'; document.getElementById('vitrine-cards').scrollIntoView({ behavior: 'smooth' }); }
+        function toggleDuvida(botao) { const resposta = botao.nextElementSibling; resposta.style.display = (resposta.style.display === 'block') ? 'none' : 'block'; }
+    </script>
+</body>
+</html>
